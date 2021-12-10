@@ -4,6 +4,8 @@ The Morphir Elm frontend is a crucial part of the Morphir ecosystem. It allows u
 
 The initial implementation focused on functional correctness and completeness, and we paid little attention to other, non-functional requirements like performance and resource efficiency. Thanks to functional programming even without explicitly focusing on performance the implementation scaled really well to the bulk of our use-cases. In certain edge-cases though, we ran into some slowness, especially around type inference on large functions which made us consider improving the process.
 
+# Inefficiencies
+
 There are some obvious inefficiencies in the current process:
 - The tool always starts from scratch and processes every Elm file in the project even though in most cases only a few of them will change from one run to the next.
 - This means that we are potentially doing several magnitudes more work than we need. At an extreme, if no sources changed, we could avoid doing any processing.
@@ -11,3 +13,6 @@ There are some obvious inefficiencies in the current process:
 - There is no way to parallelize the current process since it's implemented as a single function.
 
 Based on the above we decided to invest in refactoring the frontend to make it scale better and decided that the biggest RoI is on making it incremental. Incremental means that we will consider previous runs and reuse as much as we can from the previous IR. 
+
+# Challenges of building incrementally
+
